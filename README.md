@@ -93,17 +93,13 @@ diagnostic strings on `403` / `404` / `405` / `429` / `5xx` / timeout.
 
 End-to-end research loop:
 
-```
-plan ─► search ─► filter (LLM, drops SEO/off-topic) ─► fetch (Jina) ─► summarize
-                                                                          │
-                                                                          ▼
-                                                                       decide
-                                                                          │
-                                                       sufficient? ──N──► follow-ups (loop)
-                                                                          │ Y
-                                                                          ▼
-                                                                final synthesis
-```
+1. plan
+2. search
+3. filter (LLM, drops SEO/off-topic)
+4. fetch (Jina)
+5. summarize
+6. decide: if not sufficient, generate follow-ups and loop back to step 2
+7. final synthesis (once sufficient)
 
 - `questions`: one question or a list of related sub-questions (lists work
   better for multi-part research).
