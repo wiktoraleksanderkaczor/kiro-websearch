@@ -1,0 +1,11 @@
+# Runtime dependencies for mcp_server.py.
+# Versions pinned with `>=` to whatever was tested; bump freely.
+
+anthropic[bedrock]>=0.102.0    # Bedrock client for web_answer / file_answer
+boto3>=1.43.9                  # AWS SSO OIDC device-authorization flow
+fastmcp>=3.2.4                 # MCP stdio server
+httpx>=0.28.1                  # Kiro /mcp + Jina Reader HTTP calls
+loguru>=0.7.3                  # stderr logging
+
+# Optional: read .env on startup. Safe to remove if you don't use a .env file.
+python-dotenv>=1.2.2
